@@ -38,15 +38,15 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-background: var(--vt-c-black);
-    --color-background-soft: var(--vt-c-black-soft);
-    --color-background-mute: var(--vt-c-black-mute);
+    --color-background: #12151c;
+    --color-background-soft: #1a1e28;
+    --color-background-mute: #222833;
 
-    --color-border: var(--vt-c-divider-dark-2);
-    --color-border-hover: var(--vt-c-divider-dark-1);
+    --color-border: rgba(255, 255, 255, 0.08);
+    --color-border-hover: rgba(0, 189, 126, 0.3);
 
-    --color-heading: var(--vt-c-text-dark-1);
-    --color-text: var(--vt-c-text-dark-2);
+    --color-heading: #e8eaed;
+    --color-text: #c9cdd1;
   }
 }
 

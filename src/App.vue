@@ -5,8 +5,10 @@ import container from './components/container.vue'
 
 <template>
   <header>
-    <h1>TODO List</h1>
-    <p>一个简单的待办练习作业</p>
+    <div class="header-content">
+      <h1>TODO List</h1>
+      <p>一个简单的待办练习作业</p>
+    </div>
   </header>
 
   <main>
@@ -15,19 +17,18 @@ import container from './components/container.vue'
 </template>
 
 <style scoped>
-
-header {
-    margin-bottom: 20px;
+.header-content {
+  margin-top: 80px;
+  padding: 40px;
 }
 
 h1 {
-    text-align: center;
+  text-align: center;
 }
 
 p {
-    text-align: center;
-    font-size: 14px;
-    color: #999;
+  text-align: center;
+  font-size: 14px;
+  color: #999;
 }
-
 </style>

@@ -1,13 +1,8 @@
 <template>
-    <div>
-        <input class="input-add" autofocus type="text" placeholder="接下来做什么 按Enter添加" v-model="item"
-            @keyup.enter="addTodo">
-    </div>
-    <div class="nav">
-        <button :class="{ active: currentFilter === 'all' }" @click="filterTodos('all')">全部</button>
-        <button :class="{ active: currentFilter === 'pending' }" @click="filterTodos('pending')">待办</button>
-        <button :class="{ active: currentFilter === 'completed' }" @click="filterTodos('completed')">已办</button>
-    </div>
+
+    <inputer @addTodo="addTodo" />
+
+    <filterbar :currentFilter="currentFilter" @filterTodos="filterTodos" />
 
     <div>
         <ul class="todo-list">
@@ -24,12 +19,16 @@
 
 <script>
 import { ref } from 'vue'
+import inputer from './inputer.vue'
+import filterbar from './filterbar.vue'
 
 export default {
+    components: {
+        inputer,
+        filterbar
+    },
     data() {
         return {
-            // 输入框内容
-            item: "",
             // 当前筛选状态
             currentFilter: 'all',
             // 待办事项列表
@@ -40,17 +39,9 @@ export default {
         }
     },
 
-
     methods: {
-        addTodo() {
-            // 空字符校验
-            if (this.item.trim() === '') {
-                return
-            }
-
-            this.todos.push({ text: this.item, completed: false })
-            // 清空输入框内容
-            this.item = ''
+        addTodo(item) {
+            this.todos.push({ text: item, completed: false })
         },
         filterTodos(status) {
             this.currentFilter = status
@@ -68,7 +59,6 @@ export default {
             }
         }
     }
-
 }
 </script>
 
@@ -109,49 +99,7 @@ export default {
         0 10px 25px rgba(63, 255, 191, 0.3);
 }
 
-/* 2. 过滤器按钮组：漂浮在容器正上方 */
-.nav {
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    /* 缩减间距，更整体 */
-    position: relative;
-    z-index: 100;
-    margin-bottom: -16px;
-    /* 恰好压在容器线上 */
-}
-
-button {
-    line-height: 22.3px;
-    background: rgba(255, 255, 255, 0.4);
-    backdrop-filter: blur(5px);
-    color: #888;
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-    width: 58px;
-    height: 28px;
-    border-radius: 999px;
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    box-shadow: none;
-    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-button:hover {
-    background: rgba(255, 255, 255, 0.8);
-    color: #00bd7e;
-    transform: translateY(-2px);
-}
-
-button.active {
-    background-color: #00bd7e;
-    color: white;
-    border-color: transparent;
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px #3fffbf;
-}
-
-/* 3. 列表主体：像艺术品一样的容器 */
+/* 2. 列表主体：像艺术品一样的容器 */
 .todo-list {
     overflow-y: auto;
     width: 380px;
@@ -249,23 +197,6 @@ button.active {
         box-shadow:
             0 0 0 3px rgba(0, 189, 126, 0.15),
             0 6px 25px rgba(63, 255, 191, 0.15);
-    }
-
-    button {
-        background: rgba(255, 255, 255, 0.05);
-        color: #666;
-        border-color: rgba(255, 255, 255, 0.1);
-    }
-
-    button:hover {
-        background: rgba(255, 255, 255, 0.1);
-        color: #00bd7e;
-    }
-
-    button.active {
-        background-color: #00bd7e;
-        color: #ffffff;
-        box-shadow: 0 0 25px rgba(63, 255, 191, 0.5);
     }
 
     .todo-list {

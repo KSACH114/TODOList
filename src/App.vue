@@ -13,18 +13,18 @@
   <main>
     <inputer @addTodo="addTodo" />
     <filterbar :currentFilter="currentFilter" @filterTodos="filterTodos" />
-    <container :todos="filteredTodos" @deleteTodo="deleteTodo" />
+    <tableeee :todos="filteredTodos" @deleteTodo="deleteTodo" />
   </main>
 </template>
 
 <script>
 import inputer from './components/inputer.vue'
 import filterbar from './components/filterbar.vue'
-import container from './components/container.vue'
+import tableeee from './components/tableeee.vue'
 
 export default {
   components: {
-    container,
+    tableeee,
     inputer,
     filterbar
   },

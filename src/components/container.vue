@@ -1,131 +1,51 @@
 <template>
-
-    <inputer @addTodo="addTodo" />
-
-    <filterbar :currentFilter="currentFilter" @filterTodos="filterTodos" />
-
     <div>
         <ul class="todo-list">
-
-            <li v-for="(item, index) in filteredTodos" :key="index">
+            <li v-for="(item, index) in todos" :key="index">
                 <input class="checkbox" type="checkbox" v-model="item.completed" />
                 <span class="index">{{ index + 1 }}</span>
                 <span class="text" :class="{ completed: item.completed }">{{ item.text }}</span>
+                <button class="delete-btn" @click="$emit('deleteTodo', index)">删除</button>
             </li>
         </ul>
     </div>
-
 </template>
 
 <script>
-import { ref } from 'vue'
-import inputer from './inputer.vue'
-import filterbar from './filterbar.vue'
-
 export default {
-    components: {
-        inputer,
-        filterbar
-    },
-    data() {
-        return {
-            // 当前筛选状态
-            currentFilter: 'all',
-            // 待办事项列表
-            todos: [
-                // { text: '1111', completed: false },
-                // { text: '2222', completed: false },
-            ],
-        }
-    },
-
-    methods: {
-        addTodo(item) {
-            this.todos.push({ text: item, completed: false })
-        },
-        filterTodos(status) {
-            this.currentFilter = status
-        }
-    },
-
-    computed: {
-        filteredTodos() {
-            if (this.currentFilter === 'all') {
-                return this.todos
-            } else if (this.currentFilter === 'pending') {
-                return this.todos.filter(item => !item.completed)
-            } else if (this.currentFilter === 'completed') {
-                return this.todos.filter(item => item.completed)
-            }
+    props: {
+        todos: {
+            type: Array,
+            default: () => []
         }
     }
 }
 </script>
 
-
 <style scoped>
-/* 精致度调优：比例重塑 + 悬浮融合 */
-
-/* 1. 输入框：更精简的比例 */
-.input-add {
-    display: block;
-    width: 320px;
-    /* 固定宽度，更有控制感 */
-    height: 40px;
-    /* 减小高度，显得干练 */
-    margin: 0 auto 35px auto;
-    padding: 0 20px;
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(12px);
-
-    border: 1px solid rgba(0, 189, 126, 0.25);
-    border-radius: 999px;
-    box-shadow:
-        inset 0 1px 2px rgba(0, 0, 0, 0.05),
-        0 8px 20px rgba(0, 0, 0, 0.03);
-
-    font-size: 13px;
-    color: #2c3e50;
-    outline: none;
-    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-}
-
-.input-add:focus {
-    width: 340px;
-    border-color: #00bd7e;
-    background: #fff;
-    box-shadow:
-        0 0 0 3px rgba(0, 189, 126, 0.1),
-        0 10px 25px rgba(63, 255, 191, 0.3);
-}
-
-/* 2. 列表主体：像艺术品一样的容器 */
 .todo-list {
     overflow-y: auto;
     width: 380px;
-    /* 容器宽度 */
     height: 340px;
-    /* 固定高度，保持小巧 */
     margin: 0 auto;
     padding: 28px 8px 12px 8px;
-    /* 顶部留白缩减 */
-
     background: linear-gradient(160deg,
             rgba(255, 255, 255, 0.7) 0%,
             rgba(255, 255, 255, 0.4) 100%);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-
-    border-radius: 28px;
-    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 48px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
     box-shadow:
         0 15px 45px rgba(0, 0, 0, 0.05),
         inset 0 0 15px rgba(255, 255, 255, 0.4);
-
     transition: all 0.5s ease;
 }
 
-/* 4. 列表项：更细腻的行间距 */
+.todo-list:hover {
+    box-shadow: 0 0 20px rgba(0, 189, 126, 0.2);
+}
+
 .todo-list li {
     list-style: none;
     display: flex;
@@ -138,7 +58,7 @@ export default {
 
 .todo-list li:hover {
     background: rgba(255, 255, 255, 0.7);
-    transform: scale(1.01) translateX(4px);
+    transform: scale(1.01);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
 }
 
@@ -170,35 +90,56 @@ export default {
     opacity: 0.7;
 }
 
-/* 5. 滚动条：极致简约 */
+.delete-btn {
+    /* 1. 基础尺寸与比例 */
+    width: 50px;
+    /* 稍微调小一点，显得更精致 */
+    height: 26px;
+    line-height: 20px;
+
+    /* 2. 初始状态：低调的磨砂灰 */
+    background: rgba(0, 0, 0, 0.03);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    /* 极细边框，不再用厚重的 2px */
+    color: #999;
+    /* 平时不要用绿色，避免和“全部”按钮混淆 */
+
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 999px;
+
+    /* 3. 动画与位移 */
+    transition: all 0.3s ease-in-out;
+    transform: translateX(7px);
+    /* 默认往右藏一点 */
+    opacity: 0.6;
+    /* 平时半透明 */
+}
+
+/* 4. 悬浮态：优雅的红色觉醒 */
+.delete-btn:hover {
+    background-color: #ff4d4f;
+    /* 柔和一点的红，比纯红更高级 */
+    color: white;
+    border-color: transparent;
+    opacity: 1;
+
+    /* 5. 灵魂辉光：控制扩散半径，避免色块感 */
+    box-shadow: 0 0 20px rgba(255, 77, 79, 0.5);
+}
+
 .todo-list::-webkit-scrollbar {
-    width: 3px;
+    width: 0px;
 }
 
 .todo-list::-webkit-scrollbar-thumb {
-    background: rgba(0, 189, 126, 0.15);
+    background: rgba(0, 189, 126, 0);
     border-radius: 10px;
 }
 
 @media (prefers-color-scheme: dark) {
-
-    .input-add {
-        background: rgba(30, 33, 40, 0.9);
-        border: 1px solid rgba(0, 189, 126, 0.35);
-        color: #e8eaed;
-        box-shadow:
-            inset 0 1px 3px rgba(0, 0, 0, 0.4),
-            0 4px 15px rgba(0, 0, 0, 0.3);
-    }
-
-    .input-add:focus {
-        background: rgba(35, 40, 50, 1);
-        border-color: #00bd7e;
-        box-shadow:
-            0 0 0 3px rgba(0, 189, 126, 0.15),
-            0 6px 25px rgba(63, 255, 191, 0.15);
-    }
-
     .todo-list {
         background: linear-gradient(145deg,
                 rgba(25, 28, 35, 0.85) 0%,
@@ -209,13 +150,12 @@ export default {
             inset 0 0 20px rgba(0, 0, 0, 0.2);
     }
 
-    .todo-list li {
-        border-radius: 999px;
+    .todo-list:hover {
+        box-shadow: 0 0 80px rgba(0, 189, 126, 0.4);
     }
 
     .todo-list li:hover {
         background: rgba(255, 255, 255, 0.06);
-        transform: scale(1.01) translateX(4px);
     }
 
     .todo-list .index {
@@ -238,6 +178,18 @@ export default {
 
     .todo-list::-webkit-scrollbar-track {
         background: rgba(0, 0, 0, 0.1);
+    }
+
+    /* 6. 深色模式适配 */
+    .delete-btn {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(255, 255, 255, 0.1);
+        color: #666;
+    }
+
+    .delete-btn:hover {
+        background-color: #ff4d4f;
+        box-shadow: 0 0 25px rgba(255, 77, 79, 0.6);
     }
 }
 </style>

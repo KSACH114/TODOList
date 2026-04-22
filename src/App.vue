@@ -51,6 +51,7 @@ const filteredTodos = computed(() => {
     return todos.value.filter(item => item.completed)
   }
 })
+
 </script>
 
 <style scoped>

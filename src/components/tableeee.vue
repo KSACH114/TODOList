@@ -11,15 +11,13 @@
     </div>
 </template>
 
-<script>
-export default {
-    props: {
-        todos: {
-            type: Array,
-            default: () => []
-        }
+<script setup>
+const props = defineProps({
+    todos: {
+        type: Array,
+        default: () => []
     }
-}
+})
 </script>
 
 <style scoped>
@@ -151,7 +149,7 @@ export default {
     }
 
     .todo-list:hover {
-        box-shadow: 0 0 80px rgba(0, 189, 126, 0.4);
+        box-shadow: 0 0 40px rgba(0, 189, 126, 0.2);
     }
 
     .todo-list li:hover {

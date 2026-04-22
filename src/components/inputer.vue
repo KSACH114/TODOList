@@ -5,25 +5,21 @@
     </div>
 </template>
 
-<script>
-export default {
-    data() {
-        return {
-            item: ''
-        }
-    },
-    methods: {
-        addTodo() {
-            // 空字符校验
-            if (this.item.trim() === '') {
-                return
-            }
-            // 通过事件通知父组件添加待办事项
-            this.$emit('addTodo', this.item)
-            // 清空输入框内容
-            this.item = ''
-        }
+<script setup>
+import { ref } from 'vue'
+
+const item = ref('')
+const emit = defineEmits(['addTodo'])
+
+const addTodo = () => {
+    // 空字符校验
+    if (item.value.trim() === '') {
+        return
     }
+    // 通过事件通知父组件添加待办事项
+    emit('addTodo', item.value)
+    // 清空输入框内容
+    item.value = ''
 }
 </script>
 

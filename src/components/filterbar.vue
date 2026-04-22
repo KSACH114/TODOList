@@ -6,19 +6,18 @@
     </div>
 </template>
 
-<script>
-export default {
-    props: {
-        currentFilter: {
-            type: String,
-            default: 'all'
-        }
-    },
-    methods: {
-        setFilter(status) {
-            this.$emit('filterTodos', status)
-        }
+<script setup>
+const props = defineProps({
+    currentFilter: {
+        type: String,
+        default: 'all'
     }
+})
+
+const emit = defineEmits(['filterTodos'])
+
+const setFilter = (status) => {
+    emit('filterTodos', status)
 }
 </script>
 
@@ -45,7 +44,7 @@ button {
     border-radius: 999px;
     border: 1px solid rgba(0, 0, 0, 0.05);
     box-shadow: none;
-    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    transition: all 0.4s ease-in-out;
 }
 
 button:hover {
@@ -70,8 +69,11 @@ button.active {
     }
 
     button:hover {
-        background: rgba(255, 255, 255, 0.1);
+        background: #ffffff17;
         color: #00bd7e;
+        border-color: #00bd7e37;
+        
+        text-shadow:  0 0 20px #00ffaa;
     }
 
     button.active {

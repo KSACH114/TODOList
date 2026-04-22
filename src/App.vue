@@ -2,7 +2,7 @@
   <header>
     <div class="header-content">
       <h1>TODO List</h1>
-      <p>一个简单的待办练习作业</p>
+      <p>一个简单的待办练习作业(组合式API版)</p>
       <div class="todo-count-container">
         <p class="todo-count">共{{ todos.length }}条待办事项</p>
         <button class="clear-btn" @click="clearTodos">全部清空</button>
@@ -17,49 +17,40 @@
   </main>
 </template>
 
-<script>
+<script setup>
+import { ref, computed } from 'vue'
 import inputer from './components/inputer.vue'
 import filterbar from './components/filterbar.vue'
 import tableeee from './components/tableeee.vue'
 
-export default {
-  components: {
-    tableeee,
-    inputer,
-    filterbar
-  },
-  data() {
-    return {
-      currentFilter: 'all',
-      todos: []
-    }
-  },
-  methods: {
-    addTodo(item) {
-      this.todos.push({ text: item, completed: false })
-    },
-    filterTodos(status) {
-      this.currentFilter = status
-    },
-    deleteTodo(index) {
-      this.todos.splice(index, 1)
-    },
-    clearTodos() {
-      this.todos = []
-    }
-  },
-  computed: {
-    filteredTodos() {
-      if (this.currentFilter === 'all') {
-        return this.todos
-      } else if (this.currentFilter === 'pending') {
-        return this.todos.filter(item => !item.completed)
-      } else if (this.currentFilter === 'completed') {
-        return this.todos.filter(item => item.completed)
-      }
-    }
-  }
+const currentFilter = ref('all')
+const todos = ref([])
+
+const addTodo = (item) => {
+  todos.value.push({ text: item, completed: false })
 }
+
+const filterTodos = (status) => {
+  currentFilter.value = status
+}
+
+const deleteTodo = (index) => {
+  todos.value.splice(index, 1)
+}
+
+const clearTodos = () => {
+  todos.value = []
+}
+
+const filteredTodos = computed(() => {
+  if (currentFilter.value === 'all') {
+    return todos.value
+  } else if (currentFilter.value === 'pending') {
+    return todos.value.filter(item => !item.completed)
+  } else if (currentFilter.value === 'completed') {
+    return todos.value.filter(item => item.completed)
+  }
+})
 </script>
 
 <style scoped>
